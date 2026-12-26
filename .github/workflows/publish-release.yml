@@ -1,0 +1,44 @@
+name: Publish IPA Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Workflow run ID containing OfflinePlayer-Unsigned-IPA artifact'
+        required: true
+        type: string
+      tag:
+        description: 'Release tag'
+        required: true
+        default: 'v1.0.0'
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built IPA artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          gh run download "${{ inputs.run_id }}" \
+            -R "${{ github.repository }}" \
+            -n OfflinePlayer-Unsigned-IPA \
+            -D out
+          ls -lh out/OfflinePlayer.ipa
+
+      - name: Create or update GitHub Release with direct IPA link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          gh release delete "$TAG" -R "${{ github.repository }}" --yes 2>/dev/null || true
+          gh release create "$TAG" out/OfflinePlayer.ipa \
+            -R "${{ github.repository }}" \
+            --title "Offline Player $TAG (Unsigned IPA)" \
+            --notes "Direct unsigned iOS .ipa download for SideInstaller / SideStore / AltStore / ESign / TrollStore."
