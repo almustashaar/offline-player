@@ -18,7 +18,7 @@ const TAB_ITEMS: {
 }[] = [
   { key: 'library', icon: 'folder-open-outline', activeIcon: 'folder-open' },
   { key: 'playlists', icon: 'list-outline', activeIcon: 'list' },
-  { key: 'browser', icon: 'compass-outline', activeIcon: 'compass' },
+  { key: 'browser', icon: 'musical-notes-outline', activeIcon: 'musical-notes' },
   { key: 'transfer', icon: 'cloud-download-outline', activeIcon: 'cloud-download' },
   { key: 'settings', icon: 'settings-outline', activeIcon: 'settings' },
 ];

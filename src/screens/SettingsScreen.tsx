@@ -215,7 +215,7 @@ export function SettingsScreen() {
           {t.settings.buildGuideText}
         </Text>
         <Text style={{ color: colors.textMuted, fontSize: 11.5, marginTop: 6, textAlign: rtl ? 'right' : 'left' }}>
-          {t.appName} • {t.settings.version} 1.0.0
+          {t.appName} • {t.settings.version} 1.1.0
         </Text>
       </View>
     </ScrollView>
