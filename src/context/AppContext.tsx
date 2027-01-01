@@ -15,6 +15,7 @@ import {
   deleteOfflineFile,
   downloadUrlToOffline,
   ensureOfflineDir,
+  resolveMediaUri,
 } from '../services/fileService';
 import { FOLDER_COLORS, ARTWORK_GRADIENTS, getTheme, ThemeColors } from '../theme/colors';
 import { getStrings, isRTL, Translation } from '../i18n/strings';
@@ -98,7 +99,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             AsyncStorage.getItem(STORAGE_KEYS.settings),
           ]);
 
-        if (rawItems) setItems(JSON.parse(rawItems));
+        if (rawItems) setItems((JSON.parse(rawItems) as MediaItem[]).map((it) => ({ ...it, uri: resolveMediaUri(it.uri) })));
         if (rawFolders) setFolders(JSON.parse(rawFolders));
         if (rawPlaylists) setPlaylists(JSON.parse(rawPlaylists));
         if (rawBookmarks) {
