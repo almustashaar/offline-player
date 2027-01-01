@@ -102,6 +102,16 @@ export function formatDuration(seconds?: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
+export function resolveMediaUri(uri: string): string {
+  if (!uri) return uri;
+  const marker = 'offline_media/';
+  const idx = uri.indexOf(marker);
+  if (idx >= 0 && OFFLINE_DIR) {
+    return OFFLINE_DIR + uri.slice(idx + marker.length);
+  }
+  return uri;
+}
+
 export async function ensureOfflineDir(): Promise<void> {
   if (!OFFLINE_DIR) return;
   const info = await FileSystem.getInfoAsync(OFFLINE_DIR);
